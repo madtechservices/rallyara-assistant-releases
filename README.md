@@ -2,7 +2,7 @@
 
 Rallyara Assistant runs the Last Asylum packet scanner from one desktop application with saved bot profiles, emulator discovery, delayed startup and automatic Rallyara delivery. Evony support and additional alliance tools are planned, not included in this preview.
 
-Version **0.1.0a4** enables installing verified Windows preview updates from inside the app and adds first-start player ID detection for supported Windows BlueStacks instances. It retains Rallyara's branded navy, cyan and violet interface, saved bot profiles and run history.
+Version **0.1.0a5** adds saved scan choices for each bot: server map, ranks, own alliance members, selected alliances and the top 1–100 alliances by alliance might. It retains in-app Windows preview updates, first-start player ID detection on supported Windows BlueStacks instances, Rallyara branding and run history.
 
 Download installers and release notes from:
 https://github.com/madtechservices/rallyara-assistant-releases/releases
@@ -25,6 +25,26 @@ Supported navigation resolutions are 1080×1920 and 2160×3840. Discovering an e
 
 Player ID detection accepts only an own-account packet from a network connection attributed to the selected BlueStacks process and matching the configured home server. It does not choose an ID from nearby players or other emulators. If the game stays on the city screen, open **World map** while detection runs. If attribution is unavailable, let the game load on its home server and retry, or enter its ID in **Edit bot**. After detection succeeds, the saved ID is reused and normal scans continue checking the account identity. Detection on physical BlueStacks hosts remains part of preview acceptance testing.
 
+## Choose what each bot scans
+
+Open **Edit bot** and choose the scan tasks you want. Existing profiles keep **Server map** selected until you change them.
+
+| Choice | What it collects |
+| --- | --- |
+| Server map | The configured home-map sweep or selected bookmark visits. Bookmark visits cover the visited area, not a whole remote server. |
+| Rankings | Choose alliance might, player might and/or alliance kills. These are the three boards currently verified by the packet decoder. |
+| Own alliance members | Uses the selected account's own alliance from its fresh game session. |
+| Selected alliance members | Choose from the searchable list of alliances already observed on this home server. |
+| Top alliances | Read the current alliance-might board and scan members of the top **1–100** alliances. |
+
+You can combine choices, or turn off **Server map** for a ranking/roster-only run. Tasks run sequentially within each bot's Android instance. An alliance selected in more than one way is scanned once per roster pass.
+
+Run a server-map or alliance-might scan first to populate the alliance picker, then edit the bot and select its alliances. The list is shared by bots using the same game and home server; it is not mixed with another server's list. It shows observed alliances, not a guaranteed complete directory. If an alliance changes its tag, refresh the catalogue and retry.
+
+Rank and roster tasks currently use the calibrated **Windows BlueStacks** navigation and operate on the account's **home server**. They require the correct instance window title and a supported portrait resolution. The server/bookmark list controls map visits only. Other ranking categories, remote-server ranking navigation and action-based alliance tools are not enabled in this preview.
+
+Rallyara receives roster observations for **review**. Capturing a roster does not automatically add/remove group members or assign leadership roles. A partial task retains the confirmed observations and records what could not be completed.
+
 ## Bot history and statistics
 
 Version **0.1.0a2** adds a **History** tab. Filter by bot or view all bots, then select a run to see its servers, start/finish times, duration, outcome, upload status and any recorded error. History survives app restarts and removing a bot profile.
@@ -45,7 +65,7 @@ The app checks the public release feed on startup. Installed previews can receiv
 
 On Windows, stop all bots, choose **Download update**, then **Install update**. Confirm the unsigned-preview notice if you trust the release source. Assistant checks the downloaded file again, opens the installer and closes itself only after launch succeeds. Complete the installer and reopen Assistant. If verification or launch fails, the app stays open and shows the error.
 
-**Upgrading from a1, a2 or a3:** those versions have the Install button disabled. Download and run the a4 Windows installer manually once, with Assistant and all bots closed. Subsequent updates can use the in-app installation flow.
+**Upgrading from a1, a2 or a3:** those versions have the Install button disabled. Download and run the latest Windows installer manually once, with Assistant and all bots closed. Subsequent updates can use the in-app installation flow.
 
 Downloads are checked against GitHub's SHA-256 digest. That integrity check is not a Windows publisher signature. These preview installers remain unsigned, so Windows may show its normal publisher/security notices. Invalid signatures and failed checksums are rejected; configured release-signing requirements cannot be bypassed by preview consent. Linux updates still require extracting the new archive.
 
@@ -56,3 +76,9 @@ Profiles, history and captures are stored separately under `%LOCALAPPDATA%\Rally
 The x64 Linux archive includes the application runtime. Extract it into a new version directory and run `RallyaraAssistant`. An interactive desktop, existing ADB/capture dependencies with capture permissions, and an unlocked secure OS keyring are required. The full-home-map adapter still relies on Windows BlueStacks controls; this archive does not make BlueStacks or MEmu Windows binaries work on Linux, and it is not a headless emulator service.
 
 This is a preview. Live emulator behavior, concurrent packet capture, RDP startup and end-to-end uploads require validation on your own machines before retiring older working copies.
+
+### Rolling back this preview
+
+This release adds scan choices to settings and upgrades run history to schema 2. Before migrating existing data, Assistant preserves `settings-before-scan-plans.json` on the first settings save and `history-v1-backup.sqlite3` before the history upgrade. Both live in the normal user-data directory and are not overwritten by later saves.
+
+For rollback to a4 or earlier, stop Assistant and all bots, preserve a separate copy of the entire current user-data directory (including any SQLite WAL files), reinstall the previous version, and restore those pre-update files as `settings.json` and `history.sqlite3` in a clean copy of the data directory. Do not mix an older database with newer `-wal`/`-shm` files. Runs recorded by a5 remain in the preserved newer history; they are not merged into the older schema. Credentials and captures need not be deleted.
