@@ -2,6 +2,8 @@
 
 Rallyara Assistant runs the Last Asylum packet scanner from one desktop application with saved bot profiles, emulator discovery, delayed startup and automatic Rallyara delivery. Evony support and additional alliance tools are planned, not included in this preview.
 
+Version **0.1.0a3** adds Rallyara's logo, application and installer icons, and a refreshed navy, cyan and violet interface. Upgrade using the normal installer; existing bot profiles and history stay in the separate user-data folder.
+
 Download installers and release notes from:
 https://github.com/madtechservices/rallyara-assistant-releases/releases
 
