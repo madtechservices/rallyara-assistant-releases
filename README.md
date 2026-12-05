@@ -13,14 +13,21 @@ The application source repository remains private. This public repository distri
 2. Keep your existing working scanner until the installed app completes a real scan, sends accepted observations to Rallyara, and successfully reopens with its saved profiles.
 3. Install for your Windows user. Python is included. Existing BlueStacks/MEmu with the game installed, ADB access, Wireshark `dumpcap` with Npcap/capture permission, and Tesseract with English language data remain prerequisites.
 4. Open **Connection**, save the correct Rallyara environment and site address, then import the appropriate controller-key JSON for this computer (`key_id` and `secret`). The key needs `meta:read`, `metadata:read`, `observations:write`, and grants for every selected server with collection enabled. Keep the key private. **Test connection** verifies environment and metadata access; confirm a real processed upload to prove write access.
-5. In **Bots**, choose **Find devices & adapters**, then **Add bot**. Select the Android instance, confirm its native player ID/home server and choose an adapter. **Automatic** works when one suitable adapter is unambiguous; otherwise select it explicitly.
-6. Select the saved bot, choose **Check setup**, then **Start selected** in the toolbar above the list. **Stop selected** is beside it. Start with a home-map scan on the known working BlueStacks instance. Bookmark visits collect the visited area of selected servers; they do not claim exhaustive remote-server coverage.
-7. Open **History** for per-bot run outcomes, duration, observed player counts and upload receipt counts. Select a run to see upload state and errors; the bot filter includes removed profiles. Unknown values show a dash. Repeat sightings count again across runs; accepted upload counts are observations accepted by Rallyara, not necessarily newly discovered players.
-8. History begins with version 0.1.0a2; earlier scans are not backfilled. Saved history survives app restarts, upgrades and profile removal. Use **Troubleshooting** for the live diagnostic log.
+5. Open **Bots**, choose **Find devices**, then **Add bot**. Select the Android instance, confirm its native player ID/home server and choose an adapter. **Automatic** works when one suitable adapter is unambiguous; otherwise select it explicitly.
+6. Select the saved bot in the table, then use **Check setup** and **Start bot** in the toolbar above the table. **Stop bot** stops that bot. **More actions** contains duplicate and remove. Start with a home-map scan on the known working BlueStacks instance. Bookmark visits collect the visited area of selected servers; they do not claim exhaustive remote-server coverage.
+7. Check **History** for saved run results and upload status. The **Troubleshooting** log provides diagnostics. Queued, captured and processed-by-Rallyara states are distinct.
 
 The full-home-map BlueStacks route also needs the existing centered Zoom control bound to **Numpad Subtract**, the correct instance window title and no unrelated host input during navigation.
 
 Supported navigation resolutions are 1080×1920 and 2160×3840. Discovering an emulator does not guarantee its screen layout is calibrated. Player facts come from packets; Tesseract remains necessary for existing navigation/menu checks.
+
+## Bot history and statistics
+
+Version **0.1.0a2** adds a **History** tab. Filter by bot or view all bots, then select a run to see its servers, start/finish times, duration, outcome, upload status and any recorded error. History survives app restarts and removing a bot profile.
+
+Player observations count the distinct player records observed within the associated scan. Summing runs can count the same player again; these totals are not a unique-player population or proof that the whole server was scanned. Accepted and rejected uploads come from recorded Rallyara receipts and can include observations other than players. Queued counts represent observations still awaiting a final upload outcome. A scan can complete while delivery remains queued or needs attention.
+
+Unknown counts appear as **—**, not zero. Summary metrics include finalized runs with known values; an interrupted run can have an unknown finish time or duration. History starts with this update. Earlier captures remain on disk, but the app does not invent historical runs or statistics from them.
 
 ## Delayed launch and recovery
 
@@ -34,7 +41,7 @@ The app checks the public release feed on startup. Installed previews can receiv
 
 Downloads offered by the app are checked against GitHub's SHA-256 digest. That integrity check is not a Windows publisher signature. In-app installer execution stays disabled until a trusted release-signing certificate is configured. For this unsigned preview, stop all bots, close Assistant and run the downloaded setup executable manually. Do not run a download whose checksum failed.
 
-Profiles and captures are stored separately under `%LOCALAPPDATA%\RallyaraAssistant` and survive upgrades/uninstall. Never copy encrypted credentials between Windows computers; import a suitable key on each computer. Keep the previous tested installer and a settings backup for rollback.
+Profiles, history and captures are stored separately under `%LOCALAPPDATA%\RallyaraAssistant` and survive upgrades/uninstall. Never copy encrypted credentials between Windows computers; import a suitable key on each computer. Keep the previous tested installer and a settings backup for rollback.
 
 ## Linux
 
