@@ -1,8 +1,10 @@
 # Rallyara Assistant preview
 
-Rallyara Assistant runs the Last Asylum packet scanner from one desktop application with saved bot profiles, emulator discovery, delayed startup and automatic Rallyara delivery. Evony support and additional alliance tools are planned, not included in this preview.
+Rallyara Assistant runs the Last Asylum packet scanner from one desktop application with saved bot profiles, emulator discovery, delayed startup and automatic Rallyara delivery. Evony support and rally joining remain planned.
 
-Version **0.1.0a6** fixes city, ranking and member upload timestamps and the map-button check that blocked ranking/member scans. It also distinguishes partial runs and reports the failed task. Saved scan choices, in-app Windows preview updates, first-start player ID detection, branding and run history are retained.
+Version **0.1.0a7** adds recovery for the recorded network-loss notice and an optional **Alliance help test (one action)**. It retains a6's upload fixes, selected-alliance scans and partial-run history. Continuous help and rally joining are not enabled.
+
+To test help, edit one bot and select **Alliance help test (one action)** under **When I press Start bot**. Save, start and watch the selected emulator without clicking its controls. The test restarts that game to verify its account and current alliance, waits within the selected time limit, and attempts at most one help action. History records attempted/confirmed actions locally; no Rallyara key is required for this test. Switch back to scanning to use the saved scan choices. This initial test requires Windows BlueStacks, English UI, supported portrait resolution and the owner's home-server-309 account. Repeated helping awaits native-emulator acceptance.
 
 Download installers and release notes from:
 https://github.com/madtechservices/rallyara-assistant-releases/releases
@@ -41,7 +43,7 @@ You can combine choices, or turn off **Server map** for a ranking/roster-only ru
 
 Run a server-map or alliance-might scan first to populate the alliance picker, then edit the bot and select its alliances. The list is shared by bots using the same game and home server; it is not mixed with another server's list. It shows observed alliances, not a guaranteed complete directory. If an alliance changes its tag, refresh the catalogue and retry.
 
-Rank and roster tasks currently use the calibrated **Windows BlueStacks** navigation and operate on the account's **home server**. They require the correct instance window title and a supported portrait resolution. The server/bookmark list controls map visits only. Other ranking categories, remote-server ranking navigation and action-based alliance tools are not enabled in this preview.
+Rank and roster tasks currently use the calibrated **Windows BlueStacks** navigation and operate on the account's **home server**. They require the correct instance window title and a supported portrait resolution. The server/bookmark list controls map visits only. Other ranking categories, remote-server ranking navigation, continuous helping and rally joining are not enabled in this preview.
 
 Rallyara receives roster observations for **review**. Capturing a roster does not automatically add/remove group members or assign leadership roles. A partial task retains the confirmed observations and records what could not be completed. The scanner reads member records from the fresh roster packet, beyond the visible screen rows, but a successful capture does not prove the packet contains every member. Compare its observed member count with the current in-game total before treating the roster as exhaustive; completeness remains unverified in the uploaded observation.
 
@@ -92,6 +94,8 @@ The x64 Linux archive includes the application runtime. Extract it into a new ve
 This is a preview. Live emulator behavior, concurrent packet capture, RDP startup and end-to-end uploads require validation on your own machines before retiring older working copies.
 
 ### Rolling back this preview
+
+a7 adds activity settings while keeping history schema 2. Before rewriting older profiles it saves `settings-before-alliance-help.json`. To return to a6, first preserve the current user-data directory, then restore that backup as `settings.json`. a6 cannot read the new profile fields and its old History UI will mislabel help runs, so retain the newer history for a7.
 
 Version a5 added scan choices to settings and upgraded run history to schema 2. Version a6 keeps that settings/history schema. Before migrating existing data, Assistant preserves `settings-before-scan-plans.json` on the first settings save and `history-v1-backup.sqlite3` before the history upgrade. Both live in the normal user-data directory and are not overwritten by later saves.
 
