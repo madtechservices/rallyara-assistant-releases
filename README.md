@@ -2,9 +2,11 @@
 
 Rallyara Assistant runs the Last Asylum packet scanner from one desktop application with saved bot profiles, emulator discovery, delayed startup and automatic Rallyara delivery. Evony support and rally joining remain planned.
 
-Version **0.1.0a8** corrects roster navigation using the recorded alliance-might ranking → alliance information → members route. Own-alliance scans first try the direct members screen. Confirmed data still requires the expected native alliance ID from the fresh game session. It also improves success recognition and diagnostics for the optional **Alliance help test (one action)**, retaining a7's network-loss recovery. Continuous help and rally joining are not enabled.
+Version **0.1.0a9** adds an opt-in **Alliance help session** that repeats the confirmed help action for a selected duration. It retains a8's corrected roster navigation, help confirmation and network-loss recovery. Rally joining is not enabled.
 
-To test help, edit one bot and select **Alliance help test (one action)** under **When I press Start bot**. Save, start and watch the selected emulator without clicking its controls. The test restarts that game to verify its account and current alliance, waits within the selected time limit, and attempts at most one help action. History records attempted/confirmed actions locally; no Rallyara key is required for this test. Switch back to scanning to use the saved scan choices. This initial test requires Windows BlueStacks, English UI, supported portrait resolution and the owner's home-server-309 account. Repeated helping awaits native-emulator acceptance.
+For repeated help, edit one bot and select **Alliance help session** under **When I press Start bot**. Start with **900 seconds (15 minutes)** and a **30-second check interval**. Save and start. The game restarts once to verify the account and current alliance; startup is included in the duration. Watch the first session without using the computer's mouse or keyboard. No requests is a normal waiting state; each confirmed action increases the live count and History retains the result. **Stop bot** ends the session early. The duration can be 60–3600 seconds, with 10–300 seconds between checks. A previous success message must clear before a new action; uncertain results or changed account/session stop further help. This is a bounded supervised pilot, not an unlimited background service.
+
+The **Alliance help test (one action)** remains available. Both help modes require Windows BlueStacks, English UI, supported portrait resolution and the owner's home-server-309 account. Results stay locally; no Rallyara key is required. Switch back to scanning to use the saved scan choices. Violi can scan while a separate Eva instance runs help; one instance cannot scan and help simultaneously.
 
 Download installers and release notes from:
 https://github.com/madtechservices/rallyara-assistant-releases/releases
@@ -45,7 +47,7 @@ Run a server-map or alliance-might scan first to populate the alliance picker, t
 
 a8 locates ranked alliances using their native IDs in a fresh alliance-might response, then verifies the visible rank and tag before opening the members screen. An observed alliance outside that board uses the existing guarded search route, which still requires live validation on your instance. A shared navigation failure stops further attempts through that route and saves a diagnostic frame; other usable routes can continue.
 
-Rank and roster tasks currently use the calibrated **Windows BlueStacks** navigation and operate on the account's **home server**. They require the correct instance window title and a supported portrait resolution. The server/bookmark list controls map visits only. Other ranking categories, remote-server ranking navigation, continuous helping and rally joining are not enabled in this preview.
+Rank and roster tasks currently use the calibrated **Windows BlueStacks** navigation and operate on the account's **home server**. They require the correct instance window title and a supported portrait resolution. The server/bookmark list controls map visits only. Other ranking categories, remote-server ranking navigation, unlimited unattended helping and rally joining are not enabled in this preview.
 
 Rallyara receives roster observations for **review**. Capturing a roster does not automatically add/remove group members or assign leadership roles. A partial task retains the confirmed observations and records what could not be completed. The scanner reads member records from the fresh roster packet, beyond the visible screen rows, but a successful capture does not prove the packet contains every member. Compare its observed member count with the current in-game total before treating the roster as exhaustive; completeness remains unverified in the uploaded observation.
 
@@ -97,7 +99,7 @@ This is a preview. Live emulator behavior, concurrent packet capture, RDP startu
 
 ### Rolling back this preview
 
-a8 keeps a7's profile and history schemas. Returning to a7 does not require a settings conversion; preserve a copy of the user-data directory before rollback. a7 retains the earlier roster-navigation limitation.
+a9 adds help-session profile fields and preserves existing activity selections. Before first rewriting older profiles it saves `settings-before-help-sessions.json`. To return to a8, preserve the current user-data directory and restore that backup as `settings.json`. Keep the newer History file for a9: a8 does not recognise the new session activity. History's database schema is unchanged. a8 keeps a7's profile schema; a7 retains the earlier roster-navigation limitation.
 
 a7 adds activity settings while keeping history schema 2. Before rewriting older profiles it saves `settings-before-alliance-help.json`. To return to a6, first preserve the current user-data directory, then restore that backup as `settings.json`. a6 cannot read the new profile fields and its old History UI will mislabel help runs, so retain the newer history for a7.
 
