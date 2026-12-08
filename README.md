@@ -2,7 +2,7 @@
 
 Rallyara Assistant runs the Last Asylum packet scanner from one desktop application with saved bot profiles, emulator discovery, delayed startup and automatic Rallyara delivery. Evony support and rally joining remain planned.
 
-Version **0.1.0a7** adds recovery for the recorded network-loss notice and an optional **Alliance help test (one action)**. It retains a6's upload fixes, selected-alliance scans and partial-run history. Continuous help and rally joining are not enabled.
+Version **0.1.0a8** corrects roster navigation using the recorded alliance-might ranking → alliance information → members route. Own-alliance scans first try the direct members screen. Confirmed data still requires the expected native alliance ID from the fresh game session. It also improves success recognition and diagnostics for the optional **Alliance help test (one action)**, retaining a7's network-loss recovery. Continuous help and rally joining are not enabled.
 
 To test help, edit one bot and select **Alliance help test (one action)** under **When I press Start bot**. Save, start and watch the selected emulator without clicking its controls. The test restarts that game to verify its account and current alliance, waits within the selected time limit, and attempts at most one help action. History records attempted/confirmed actions locally; no Rallyara key is required for this test. Switch back to scanning to use the saved scan choices. This initial test requires Windows BlueStacks, English UI, supported portrait resolution and the owner's home-server-309 account. Repeated helping awaits native-emulator acceptance.
 
@@ -43,6 +43,8 @@ You can combine choices, or turn off **Server map** for a ranking/roster-only ru
 
 Run a server-map or alliance-might scan first to populate the alliance picker, then edit the bot and select its alliances. The list is shared by bots using the same game and home server; it is not mixed with another server's list. It shows observed alliances, not a guaranteed complete directory. If an alliance changes its tag, refresh the catalogue and retry.
 
+a8 locates ranked alliances using their native IDs in a fresh alliance-might response, then verifies the visible rank and tag before opening the members screen. An observed alliance outside that board uses the existing guarded search route, which still requires live validation on your instance. A shared navigation failure stops further attempts through that route and saves a diagnostic frame; other usable routes can continue.
+
 Rank and roster tasks currently use the calibrated **Windows BlueStacks** navigation and operate on the account's **home server**. They require the correct instance window title and a supported portrait resolution. The server/bookmark list controls map visits only. Other ranking categories, remote-server ranking navigation, continuous helping and rally joining are not enabled in this preview.
 
 Rallyara receives roster observations for **review**. Capturing a roster does not automatically add/remove group members or assign leadership roles. A partial task retains the confirmed observations and records what could not be completed. The scanner reads member records from the fresh roster packet, beyond the visible screen rows, but a successful capture does not prove the packet contains every member. Compare its observed member count with the current in-game total before treating the roster as exhaustive; completeness remains unverified in the uploaded observation.
@@ -54,7 +56,7 @@ For a focused member scan after a merger:
 1. Edit the bot and keep its correct **Home server** and Android instance.
 2. Turn **Server map**, **Ranks**, **My alliance members** and **Top alliances by might** off.
 3. Enable **Selected alliance members**, open **Choose alliances**, filter by the first tag and select it, then filter by the second tag and select it. Filtering preserves the first selection.
-4. Save the choices, save the bot and start it. The bot scans just those selected rosters sequentially.
+4. Save the choices, save the bot and start it. The bot reads the current alliance-might board to locate the selected alliances, then scans those rosters sequentially. This does not run a full server-map sweep.
 5. If either alliance is missing, run **Ranks → Alliance might** alone to refresh the catalogue, then select both alliances. A map scan can also discover native alliance identities.
 
 Use actual observed alliance IDs from the catalogue; do not substitute a similarly named alliance. If the tag changes, refresh and select the current record. A captured roster is still subject to Rallyara's review workflow.
@@ -94,6 +96,8 @@ The x64 Linux archive includes the application runtime. Extract it into a new ve
 This is a preview. Live emulator behavior, concurrent packet capture, RDP startup and end-to-end uploads require validation on your own machines before retiring older working copies.
 
 ### Rolling back this preview
+
+a8 keeps a7's profile and history schemas. Returning to a7 does not require a settings conversion; preserve a copy of the user-data directory before rollback. a7 retains the earlier roster-navigation limitation.
 
 a7 adds activity settings while keeping history schema 2. Before rewriting older profiles it saves `settings-before-alliance-help.json`. To return to a6, first preserve the current user-data directory, then restore that backup as `settings.json`. a6 cannot read the new profile fields and its old History UI will mislabel help runs, so retain the newer history for a7.
 
